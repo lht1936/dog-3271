@@ -17,9 +17,6 @@ let package = Package(
         .executableTarget(
             name: "NetworkTrafficMonitor",
             path: "NetworkTrafficMonitor",
-            resources: [
-                .process("Resources")
-            ],
             linkerSettings: [
                 .unsafeFlags([
                     "-Xlinker", "-sectcreate",
