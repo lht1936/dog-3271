@@ -1,12 +1,20 @@
 import SwiftUI
 
 class AppDelegate: NSObject, NSApplicationDelegate {
-    func applicationDidFinishLaunching(_ notification: Notification) {
-        // 设置 bundle identifier，确保系统能正确识别应用
+    func applicationWillFinishLaunching(_ notification: Notification) {
+        // 确保应用有一个有效的 bundle identifier
+        // 这对于使用 TabView 和其他 macOS 特性是必需的
         if Bundle.main.bundleIdentifier == nil {
-            // 这是一个备用方案，确保应用有一个 bundle identifier
-            UserDefaults.standard.set("com.NetworkTrafficMonitor", forKey: "NSApplicationBundleIdentifier")
+            // 设置一个默认的 bundle identifier
+            UserDefaults.standard.register(defaults: [
+                "CFBundleIdentifier": "com.NetworkTrafficMonitor"
+            ])
         }
+    }
+    
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        // 验证 bundle identifier 是否设置成功
+        print("Application bundle identifier: \(Bundle.main.bundleIdentifier ?? "not set")")
     }
 }
 
